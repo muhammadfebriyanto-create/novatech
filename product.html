@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroScent | Products</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="animate-fade-in" style="padding-top: 70px;">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container wrapper">
+            <div class="logo-container" style="display: flex; align-items: center; gap: 0.5rem;">
+                <img src="fhoto/logo.jpeg" alt="AeroScent Logo" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border);">
+                <span style="font-weight: 700; font-size: 1.25rem;">AeroScent</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="product.html" class="active">Products</a>
+                <a href="organization.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="icon-btn" aria-label="Sign In"><i data-lucide="user"></i></a>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Showcase (Essen Layout) -->
+    <div class="wrapper" style="padding-top: 100px; padding-bottom: 5rem;">
+        <div style="text-align: center;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">AeroScent by NovaTech</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Beyond Drying. True Conditioning. ✨</p>
+        </div>
+        
+        <div style="display: flex; justify-content: center; margin-bottom: 3rem;">
+            <img src="fhoto/alat.jpeg" alt="AeroScent by NovaTech" style="width: 100%; max-width: 600px; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.1); object-fit: cover; border: 1px solid rgba(0,0,0,0.05); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        
+        <div style="padding-top: 0; display: flex; justify-content: center; margin-bottom: 5rem;">
+            <!-- Order Form Card (Centered, No Image) -->
+            <div style="background-color: var(--surface-light); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 3rem; text-align: center; max-width: 500px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <h3 style="font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; color: var(--text-primary); text-transform: uppercase;">Order Details</h3>
+                
+                <div class="input-group" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem;">
+                    <label class="input-label" style="text-transform: uppercase; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem;">Quantity</label>
+                    <input type="number" id="qty-input" class="input-field" value="1" min="1" style="max-width: 120px; text-align: center; font-size: 1.25rem; font-weight: bold; padding: 0.75rem;">
+                </div>
+                
+                <div style="margin: 2rem 0; font-size: 2.5rem; font-weight: 800; color: var(--text-primary);">Rp 300.000</div>
+                
+                <button class="btn btn-primary w-full" style="padding: 1.25rem; font-size: 1.1rem; border-radius: 8px; background: linear-gradient(135deg, #222, #555); color: white; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.15); transition: transform 0.2s ease, box-shadow 0.2s ease;" onclick="addToCart(document.getElementById('qty-input').value)" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.15)'">
+                    View Purchase Options &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Essen Style Corporate Footer -->
+    <footer class="footer">
+        <div class="wrapper footer-grid">
+            <!-- Brand -->
+            <div>
+                <div style="margin-bottom: 1.5rem;">
+                    <img src="fhoto/logo.jpeg" alt="AeroScent Logo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border);">
+                </div>
+                <p style="color: var(--text-secondary); font-weight: 500;">Everyday Solutions for Footwear</p>
+            </div>
+            
+            <!-- Contact Us -->
+            <div>
+                <h4>Contact Us</h4>
+                <ul style="color: var(--text-secondary);">
+                    <li style="flex-direction: column; margin-bottom: 1rem;">
+                        <span style="font-weight: 600; color: var(--text-primary);">Email:</span>
+                        novatech.companygroup@gmail.com
+                    </li>
+                    <li style="flex-direction: column; margin-bottom: 1rem;">
+                        <span style="font-weight: 600; color: var(--text-primary);">Phone:</span>
+                        +62 895-3843-22574
+                    </li>
+                    <li style="flex-direction: column;">
+                        <span style="font-weight: 600; color: var(--text-primary);">Address:</span>
+                        <span>Jababeka Education Park, Jl. Ki Hajar Dewantara,<br>Kota Jababeka, Cikarang Baru, Bekasi 17530</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Social & Store -->
+            <div>
+                <h4>Social & Store</h4>
+                <ul>
+                    <li><a href="https://instagram.com/nova09tech">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Tokopedia</a></li>
+                </ul>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Our Product</a></li>
+                    <li><a href="organization.html">Members</a></li>
+                    <li><a href="product.html">Order Now</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wrapper" style="text-align: center; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 2rem; color: var(--text-muted); font-size: 0.875rem;">
+            &copy; 2026 AeroScent by NovaTech Group. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="cart-drawer">
+            <div style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); display:flex; justify-content: space-between; align-items: center;">
+                <h3 style="text-transform: uppercase;">Shopping Cart</h3>
+                <button class="icon-btn" onclick="toggleCart()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="cart-items" id="cart-container" style="padding: 2rem; overflow-y: auto;"></div>
+            <div style="padding: 1.5rem 2rem; border-top: 1px solid var(--border); margin-top: auto;">
+                <div style="display:flex; justify-content: space-between; font-weight: 700; margin-bottom: 1.5rem; font-size: 1.25rem;">
+                    <span>Subtotal</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="btn btn-primary w-full" onclick="processCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Details | AeroScent</title>
+    <!-- Fonts and styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <!-- Simple Navbar -->
+    <nav class="navbar" style="position:relative;">
+        <div class="nav-container wrapper" style="justify-content: flex-start; gap: 2rem;">
+            <a href="index.html" class="btn btn-secondary" style="border:none; padding: 0.5rem; display:flex; gap:0.5rem;"><i data-lucide="arrow-left"></i> Back to Home</a>
+            <div class="logo-container" style="display: flex; flex:1; align-items: center; justify-content:center; gap: 0.5rem;">
+                <img src="fhoto/logo.jpeg" alt="AeroScent Logo" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 1px solid var(--border);">
+                <span class="logo-text" style="font-weight: 700; font-size: 1.25rem;">AeroScent Tech Deep Dive</span>
+            </div>
+            <div style="width:100px;"></div> <!-- Spacer -->
+        </div>
+    </nav>
+    
+    <div class="wrapper" style="padding-top: 4rem; padding-bottom: 8rem; max-width: 800px; min-height:80vh;">
+        <div id="feature-content" class="feature-card" style="box-shadow: var(--shadow-lg); padding: 4rem; text-align:center; background:#fff; border-radius:var(--radius-lg);">
+             <div style="padding: 4rem;">Loading technical specifications...</div>
+        </div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="main-footer" style="padding: 2rem 0; margin-top:auto;">
+        <div class="footer-bottom wrapper">
+            <p>&copy; 2026 AeroScent. Engineering protocols.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Deep Dive Feature Repository
+        const featureData = {
+            'dual-air': {
+                icon: 'wind',
+                color: 'text-blue',
+                title: 'Dual-Air Channel Technology',
+                desc: '360-degree rapid thermal flow dries your shoes in minutes without degrading the materials.',
+                details: 'Our patented dual-air channel system pushes continuously cycling warm air into the deepest crevices of your footwear. By utilizing low-pressure, high-volume aerodynamics, the AeroScent ensures that delicate leather, glues, and foams are completely protected from intense heat damage while drying 4x faster than standard convection heaters. The internal physics engine calculates exactly how much pressure is needed based on ambient humidity measurements.'
+            },
+            'sterilization': {
+                icon: 'shield-check',
+                color: 'text-green',
+                title: 'Active Sterilization Matrix',
+                desc: 'Built-in UV-C generator destroys odor-causing bacteria at the microscopic level.',
+                details: 'Moisture alone isn’t the problem—it’s the bacteria that thrive in it. The AeroScent employs medical-grade UV-C light (254nm wavelength) that actively scrambles the DNA of odor-causing microbes and fungi. This ensures your shoes don’t just feel dry, but are medically sterilized from the inside out. Within 15 minutes of activation, thousands of bacterial colonies are completely eradicated.'
+            },
+            'fragrance': {
+                icon: 'droplets',
+                color: 'text-purple',
+                title: 'Nano-Fragrance System',
+                desc: 'Aero-spatial diffusion releases long-lasting nano-encapsulated scents directly into the threading.',
+                details: 'After completely drying and sterilizing the footwear, AeroScent activates the proprietary fragrance block. This block utilizes heat-reactive nano-encapsulation to release an incredibly fresh, subtle scent directly into the shoe fibers. Unlike traditional sprays that mask odor, these nano-capsules bind to the fabric and release freshness dynamically over the next 48 hours.'
+            },
+            'efficient': {
+                icon: 'zap',
+                color: 'text-orange',
+                title: 'Energy Efficient Overdrive',
+                desc: 'Smart PTC heating logic dynamically shifts power states to minimize energy draw by 40%.',
+                details: 'Equipped with the latest PTC (Positive Temperature Coefficient) ceramic resistors. As the system heats up, the ceramic material naturally increases its electrical resistance, which causes the heater to automatically reduce its power draw while maintaining the exact target temperature. This intelligent physics-based regulation makes it 40% more efficient than any standard wire-coil heater on the market.'
+            }
+        };
+
+        // DOM Logic
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const data = featureData[id];
+
+        if(data) {
+            document.getElementById('feature-content').innerHTML = `
+                <div class="icon-circle ${data.color}" style="width: 100px; height: 100px; margin: 0 auto 2rem; background: var(--bg-light); border:1px solid var(--border-color);">
+                    <i data-lucide="${data.icon}" style="width: 48px; height: 48px;"></i>
+                </div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--text-dark);">${data.title}</h1>
+                <p style="font-size: 1.25rem; color: var(--text-body); margin-bottom: 3rem; border-bottom: 1px solid var(--border-color); padding-bottom: 2rem;">${data.desc}</p>
+                <div style="text-align: left; font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                    <p>${data.details}</p>
+                </div>
+            `;
+            // Execute icon rendering dynamically
+            lucide.createIcons();
+            document.title = data.title + " | AeroScent Engineering";
+        } else {
+            document.getElementById('feature-content').innerHTML = `
+                <h2 style="margin-bottom:1rem; color: var(--text-dark);">Feature Data Not Found.</h2>
+                <p style="color:var(--text-body);">The specific technical log you requested could not be retrieved.</p>
+                <a href="index.html" class="btn btn-primary" style="margin-top:2rem;">Return to Homepage</a>
+            `;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
